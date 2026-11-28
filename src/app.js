@@ -1,15 +1,25 @@
 
 import express from 'express';
+import swaggerUi from 'swagger-ui-express';
 
 import mocksRouter from './routes/mocks.router.js';
 import usersRouter from './routes/users.router.js';
 import petsRouter from './routes/pets.router.js';
+
+import swaggerSpec from './docs/swagger.js';
 
 const app = express();
 
 // Middlewares
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// Documentación Swagger
+app.use(
+    '/api/docs',
+    swaggerUi.serve,
+    swaggerUi.setup(swaggerSpec)
+);
 
 // Rutas
 app.use('/api/mocks', mocksRouter);
